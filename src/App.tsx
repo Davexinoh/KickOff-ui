@@ -15,7 +15,7 @@ export default function App() {
       <WalletProvider wallets={wallets} autoConnect>
         <WalletModalProvider>
           <nav className="nav">
-            <NavLink to="/" className="nav-brand"><span className="dot" aria-hidden />KickOff</NavLink>
+            <NavLink to="/" className="nav-brand"><span className="bolt" aria-hidden>⚡</span>KickOff</NavLink>
             <div className="nav-links">
               <NavLink to="/" end className={({ isActive }) => (isActive ? "active" : "")}>Contests</NavLink>
               <NavLink to="/create" className={({ isActive }) => (isActive ? "active" : "")}>Create</NavLink>

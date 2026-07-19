@@ -13,9 +13,16 @@ export default function Contests() {
   return (
     <>
       <header className="hero">
-        <p className="kicker">World Cup 2026 · scored by TxODDS onchain oracle</p>
-        <h1>Draft your <span className="accent">matchday</span></h1>
-        <p>Pick match outcomes, captain one for double points, and the top card takes the pool. Every point comes from real, Merkle-proven TxLINE match data.</p>
+        <span className="kicker">World Cup 2026 · scored by TxODDS oracle</span>
+        <h1><span className="stroke">Draft your</span><br /><span className="volt">matchday</span></h1>
+        <p>Pick match outcomes. Captain one for double points. Top card takes the pool. Every point scored from real, Merkle-proven TxLINE match data.</p>
+        {contests && contests.length > 0 && (
+          <div className="scorebug fade-in">
+            <div className="cell"><span className="n">{contests.length}</span><span className="l">contests</span></div>
+            <div className="cell"><span className="n">{contests.reduce((a, x) => a + x.entryCount, 0)}</span><span className="l">entries</span></div>
+            <div className="cell"><span className="n">{contests.filter((x) => x.state === 1).length}</span><span className="l">scored</span></div>
+          </div>
+        )}
       </header>
       <main className="container">
         {error && <div className="notice err" style={{ marginTop: 24 }}>Could not load contests: {error}</div>}
